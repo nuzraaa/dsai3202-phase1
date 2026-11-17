@@ -1,0 +1,10 @@
+PS C:\Users\60306303\dsai3202-phase1> python src/01_ingest.py --src "C:\Users\60306303\Downloads\GeneratedLabelledFlows\TrafficLabelling"
+UPLOAD Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv (96.1 MB)
+UPLOAD Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv (101.9 MB)
+UPLOAD Friday-WorkingHours-Morning.pcap_ISCX.csv (75.4 MB)
+UPLOAD Monday-WorkingHours.pcap_ISCX.csv (268.6 MB)
+UPLOAD Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv (108.7 MB)
+UPLOAD Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv (92.0 MB)
+UPLOAD Tuesday-WorkingHours.pcap_ISCX.csv (174.7 MB)
+UPLOAD Wednesday-workingHours.pcap_ISCX.csv (285.6 MB)
+Done. uploaded=8 skipped=0

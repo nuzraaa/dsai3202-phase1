@@ -1,0 +1,46 @@
+{
+  "dataset": "CIC-IDS2017",
+  "version": "v1",
+  "files": {
+    "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": {
+      "size_bytes": 96101069,
+      "sha256": "1f779b4f0d78f9225554c4de53b5a2c07912b60dcd136ee4c5c1d0d2496b7cc4",
+      "ingested_at": "2026-11-17T12:07:27.974644+00:00"
+    },
+    "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": {
+      "size_bytes": 101874777,
+      "sha256": "7e2ddaa80a5849ba629463296b6128436c161b4a32e8034bb5beae06b0c45e08",
+      "ingested_at": "2026-11-17T12:07:30.895329+00:00"
+    },
+    "Friday-WorkingHours-Morning.pcap_ISCX.csv": {
+      "size_bytes": 75386737,
+      "sha256": "c061cd98f39d8054aeaed6244a5129a20b3985983d0d022b860ae8aa07fe8d21",
+      "ingested_at": "2026-11-17T12:07:33.354864+00:00"
+    },
+    "Monday-WorkingHours.pcap_ISCX.csv": {
+      "size_bytes": 268649908,
+      "sha256": "96f26aea87d513073769b48ce204c2921791149e1c6225f7db65a3fed7973820",
+      "ingested_at": "2026-11-17T12:07:41.844408+00:00"
+    },
+    "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": {
+      "size_bytes": 108723183,
+      "sha256": "d74238e054023c8bd4d8056650463cadb25c100fb0e26ebd4272c07b5c022c4b",
+      "ingested_at": "2026-11-17T12:07:45.130690+00:00"
+    },
+    "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": {
+      "size_bytes": 92030223,
+      "sha256": "e3deaff483d18b53b100a441dff9b8919416df8876b4edcc0f0d1e4bf48397d0",
+      "ingested_at": "2026-11-17T12:07:47.771502+00:00"
+    },
+    "Tuesday-WorkingHours.pcap_ISCX.csv": {
+      "size_bytes": 174696560,
+      "sha256": "ae9c88e10c41a8eb1ff454ae98bc513454925097d0b0b57180f94e79de445815",
+      "ingested_at": "2026-11-17T12:07:53.119119+00:00"
+    },
+    "Wednesday-workingHours.pcap_ISCX.csv": {
+      "size_bytes": 285642925,
+      "sha256": "ed538e85b84181e8897dedb3d37d365982f44b27eccd67c477581a8b65f3d170",
+      "ingested_at": "2026-11-17T12:08:01.887306+00:00"
+    }
+  }
+}

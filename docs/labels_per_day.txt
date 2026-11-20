@@ -1,0 +1,20 @@
+Friday     BENIGN                           414,270
+Friday     Bot                                1,966
+Friday     DDoS                             128,027
+Friday     PortScan                         158,930
+Monday     BENIGN                           529,869
+Thursday   BENIGN                           456,594
+Thursday   Infiltration                          36
+Thursday   Web Attack - Brute Force           1,507
+Thursday   Web Attack - Sql Injection            21
+Thursday   Web Attack - XSS                     652
+Tuesday    BENIGN                           432,053
+Tuesday    FTP-Patator                        7,938
+Tuesday    SSH-Patator                        5,897
+Wednesday  BENIGN                           439,994
+Wednesday  DoS GoldenEye                     10,293
+Wednesday  DoS Hulk                         231,072
+Wednesday  DoS Slowhttptest                  5,499
+Wednesday  DoS slowloris                     5,796
+Wednesday  Heartbleed                           11
+TOTAL 2,830,425

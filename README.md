@@ -102,7 +102,7 @@ Publishing stops if the manifest does not match the files, a required column is 
 
 The first run failed because the original gate was a single 5% reject limit, and the 288,602 blank rows (9.26%) tripped it. Those blank rows are a known problem in these files, so the gate now counts them separately and applies the 1% limit to the other rejects (318 rows, 0.010%). The test input is a 2,000-row copy of Monday data with 30% of the labels blanked; it fails the gate (31.65% unexpected rejects, and no attack class left).
 
-**Catalog.** [Table list](docs/catalog_tree.png), [columns](docs/catalog_columns.png), [registration output](docs/catalog_table.png). `silver_flows` has 2,830,425 rows. Columns, keys, assumptions and the raw-to-features links are in [docs/lineage.md](docs/lineage.md).
+**Catalog.** [Table list](docs/catalog_tree.png), [columns](docs/catalog_columns.png), [registration output](docs/catalog_table.png). `silver_flows` has 2,830,425 rows. The table list also shows `gold_reviews`, `silver_reviews` and `silver_reviews_demo`; those are from earlier labs and are not used in this project. Columns, keys, assumptions and the raw-to-features links are in [docs/lineage.md](docs/lineage.md).
 
 **EDA** (`src/03_eda.py`, full write-up in [docs/eda_findings.md](docs/eda_findings.md), [label counts](docs/labels_per_day.txt)). Counts come from the full table. Correlations use a 5% random sample (seed 42, 141,314 rows).
 

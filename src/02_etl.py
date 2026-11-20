@@ -240,3 +240,33 @@ display(flows.groupBy("day", "label").count().orderBy("day", "label"))
 # COMMAND ----------
 
 display(spark.read.format("delta").load(f"{SILVER}/rejects").groupBy("reject_reason").count())
+
+# COMMAND ----------
+# MAGIC %md
+# MAGIC ## Evidence: label counts per day as plain text (one screenshot)
+
+# COMMAND ----------
+
+flows = spark.read.format("delta").load(f"{SILVER}/flows")
+rows = flows.groupBy("day", "label").count().orderBy("day", "label").collect()
+for r in rows:
+    print(f"{r['day']:<10} {r['label']:<32} {r['count']:>10,}")
+print("TOTAL", f"{sum(r['count'] for r in rows):,}")
+
+# COMMAND ----------
+# MAGIC %md
+# MAGIC ## Register silver in Unity Catalog
+# MAGIC An external table needs an external location on the storage account, which this workspace does not have for the account.
+# MAGIC If that is refused, a managed Delta copy is created instead. 04_features and 03_eda read this table.
+
+# COMMAND ----------
+
+FLOWS = f"{SILVER}/flows"
+try:
+    spark.sql(f"CREATE TABLE IF NOT EXISTS {CATALOG}.{SCHEMA}.silver_flows USING DELTA LOCATION '{FLOWS}'")
+    print("external table registered")
+except Exception as e:
+    print("external failed:", str(e)[:200])
+    spark.read.format("delta").load(FLOWS).write.mode("overwrite").saveAsTable(f"{CATALOG}.{SCHEMA}.silver_flows")
+    print("managed table created")
+display(spark.sql(f"SELECT COUNT(*) AS rows FROM {CATALOG}.{SCHEMA}.silver_flows"))

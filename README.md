@@ -1,7 +1,9 @@
-# DSAI3202 Phase 1: Data pipeline for detecting malicious network flows
+# DSAI3202 Project: Cloud-based detection of malicious network flows (CIC-IDS2017)
 
 Nuzra Fatima (60306303), DSAI3202 Fall 2026, solo project.
-Submitted version: Git tag `phase1-submission`.
+Submitted versions: Git tag `phase1-submission` (Phase 1, data pipeline) and Git tag `phase2-submission` (Phase 2, model and endpoint).
+
+Phase 2 sections: [Model and evaluation](#model-and-evaluation), [Traceability and deployment](#traceability-and-deployment), [Verification and resource use](#verification-and-resource-use), [Run Phase 2](#run-phase-2-step-by-step).
 
 More detail is in [docs/lineage.md](docs/lineage.md) (schema and lineage), [docs/eda_findings.md](docs/eda_findings.md) (EDA) and [docs/feature_spec.md](docs/feature_spec.md) (features).
 
@@ -45,8 +47,11 @@ flowchart LR
     C --> D[Unity Catalog<br/>silver_flows, etl_runs]
     D -->|03_eda notebook| E[EDA findings]
     D -->|04_features notebook| F[Unity Catalog<br/>features_v1]
-    F -.->|Phase 2| G[Azure ML training<br/>and online endpoint]
-    H[Azure Databricks<br/>single-node cluster] --- C
+    F -->|05_export_snapshot<br/>Delta v3, written once| G[(ADLS Gen2<br/>features/v1_delta3)]
+    G -->|data asset<br/>cicids2017-features:1| H[Azure ML job<br/>06_train.py: LR vs RF]
+    H -->|register| I[Model registry<br/>cicids-flow-classifier]
+    I -->|04_deploy| J[Managed online endpoint<br/>cicids-60306303 / blue]
+    K[Azure Databricks<br/>single-node cluster] --- C
 ```
 
 | Service | What it does here |
@@ -54,7 +59,7 @@ flowchart LR
 | Azure Data Lake Storage Gen2 | Holds the raw, silver and feature data |
 | Azure Databricks (workspace `dsai3202-databricks`) | Runs the ETL, EDA and feature notebooks on a single-node cluster (4 cores, 16 GB) |
 | Unity Catalog | Registered tables, schemas, permissions and lineage |
-| Azure Machine Learning (Phase 2) | Model training and the online endpoint |
+| Azure Machine Learning (Phase 2) | Data asset, environment, training job (compute cluster), model registry, managed online endpoint |
 
 ## Run the pipeline
 
@@ -120,7 +125,7 @@ The first run failed because the original gate was a single 5% reject limit, and
 - Leakage check: the highest correlation between a feature and the label is 0.616 and nothing goes above 0.9. The remaining leakage risks are listed in the specification: unseen test families, ports, protocol, the change in attack share, and fitting on all data.
 - Limitation: the validation data comes from the training days, so thresholds picked on it will probably look better than they will on Friday.
 
-## Resource use and contributions
+## Phase 1 resource use
 
 **Cluster choice.** I used one 4-core node (Standard_D4ds_v5, 16 GB, 1 DBU/h) with auto-terminate set to 15 minutes. The full ETL over 3,119,345 rows took about 3 min 51 s (the start time is in the run ID and the end time in the run log), and the rerun about 3 min 41 s, so roughly 0.06 DBU per run. I did not test a bigger cluster, since this one was fast enough. The default auto-terminate was 4,320 minutes (3 days), which could cost up to 72 DBU-hours if the cluster sat idle. At 15 minutes the most an idle period can cost is 0.25 DBU-hours, which is 288 times less. The cluster did shut itself down after 15 idle minutes while I was working. Storage is LRS, the cheapest redundancy.
 
@@ -129,9 +134,132 @@ The first run failed because the original gate was a single 5% reject limit, and
 2. Delete the test data: `raw/cicids2017/_test_bad` and `silver/cicids2017_test`.
 3. After grading: drop the three tables, delete the storage account `stdsai60306303`, and rotate or delete its access keys.
 
-**Contributions.** This is a solo project. I ran every step in my own resource group of the course subscription.
+## Model and evaluation
+
+**Data used.** The Phase 1 table `features_v1` at Delta version 3, exported once by `src/05_export_snapshot.py` to `features/cicids2017/v1_delta3/{train,val,test}` (Parquet) with a `manifest.json` (row counts, attack counts and an order-independent checksum of `row_hash`). The training job stops if the data it reads does not match the manifest. Split membership is the Phase 1 rule, tied to immutable data: Friday = `test`; Monday to Thursday rows with `pmod(conv(substr(row_hash,1,8),16,10),100) < 20` = `val`; the rest = `train`. No sampling of the training data (all 1,702,249 train rows; `--train_frac` exists but was left at 1.0). The random-split leakage check uses a 300,000-row random sample (seed 42).
+
+**Features.** The 34 flow features plus `flow_rate_missing` from [docs/feature_spec.md](docs/feature_spec.md). Identifiers, ports and timestamps are excluded (shortcut and leakage risk, Phase 1 EDA). All features describe one completed flow, so they are available at prediction time and use no future or cross-flow information.
+
+**Models** (`src/06_train.py`, seed 42 everywhere):
+
+| Model | Why | Preprocessing (fitted on `train` only, saved inside the model) | Settings |
+|---|---|---|---|
+| Always-benign | Reference: what you get by flagging nothing | none | predicts 0 |
+| Logistic Regression (baseline) | Simple, linear, fast, well understood; the baseline named in the hypothesis | median imputation + missing indicators, `arcsinh` (log-like transform for the heavy tails, keeps the `-1` "no TCP window" sentinel distinct from 0), standard scaling | `class_weight="balanced"`, `C` chosen on validation from {0.01, 0.1, 1} |
+| Random Forest (candidate) | Learns non-linear rules and feature interactions (flag combinations, timing patterns) without scaling; robust to skewed features and outliers | median imputation + missing indicators | 100 trees, `max_depth=16`, `min_samples_leaf=10`, `max_features="sqrt"`, `max_samples=0.5`, `class_weight="balanced_subsample"` |
+
+The forest is capped (depth 16, at least 10 rows per leaf, half the rows per tree) to keep training time, model size and endpoint memory small; this was chosen before looking at the test set.
+
+**Validation strategy.**
+- Model choices use validation only: the LR `C`, the model to deploy (highest validation Macro-F1), and two thresholds per model: the one with the best validation Macro-F1 (used for Macro-F1 and as the endpoint's decision threshold) and the lowest one with benign false-positive rate at most 1% on validation (used for "attack recall at 1% FPR").
+- The Friday test split is used once, for all models, with those fixed thresholds. Test FPR at the validation 1%-FPR threshold is reported too, because the threshold can drift on new data.
+- Metrics: Macro-F1 (primary), attack recall at the 1%-FPR threshold (secondary), plus precision, PR-AUC, ROC-AUC, per-family recall, benign FPR, and a bootstrap 95% interval (200 resamples) for the Macro-F1 difference.
+- Leakage check from the hypothesis: the same Random Forest settings on a random 80/20 split over all days.
+
+### Results
+
+Generated from the saved evidence by `aml/07_report.py` (do not edit by hand):
+
+<!-- RESULTS:START -->
+_Run `python aml/07_report.py` after training and validation to fill this section._
+<!-- RESULTS:END -->
+
+### Hypothesis outcome and limitations
+
+> **TODO (write after the run, 4 to 6 sentences):** state SUPPORTED/REFUTED with the three numbers from the table above; explain *why* using the per-family table (which Friday families were caught and which were missed, and that Bot, PortScan and DDoS never appear in training); compare the random-split result with the day-split result and say whether the gap is leakage or the unseen-attack effect; mention the test FPR at the 1%-FPR threshold.
+
+Limitations:
+- Bot, PortScan and DDoS appear only on Friday, so the test measures detection of **unseen attack types**; results on known attack types would be higher.
+- Validation comes from the same days as training, so thresholds chosen on it can be optimistic on Friday (the Friday FPR at the "1%" threshold shows how much).
+- Attack share is 12.6% in training days and 41.1% on Friday; F1 depends on that share. Bot has only 1,966 test rows.
+- One lab network recorded in 2017, with known label errors in CIC-IDS2017; protocol is a partial shortcut (no UDP attacks).
+- The endpoint classifies **completed** CICFlowMeter flows, not packets in real time.
+
+## Traceability and deployment
+
+| Item | Value | Where it is recorded |
+|---|---|---|
+| Code | Git commit of this repo (passed to the job as `--git_commit`) | job tag `git_commit`, model tag `git_commit`, `model_meta.json` |
+| Data | `cicids2017-features:1` -> `azureml://datastores/cicids_features/paths/cicids2017/v1_delta3/` (written once with `errorifexists`, never replaced; a new snapshot would be `v1_delta4` and data asset version 2) | data asset tags (source table, Delta version 3, split rule), `manifest.json` |
+| Features | `features_v1`, Delta version 3, 35 inputs | model tags `feature_version`, `source_delta_version` |
+| Environment | `cicids-env:1` ([env/conda.yaml](env/conda.yaml): Python 3.10, scikit-learn 1.5.2, numpy 1.26.4, pandas 2.2.3), used for **both** training and serving | job and deployment definitions |
+| Training run | Azure ML job in experiment `cicids-phase2` (MLflow run ID logged) | model tags `training_job`, `mlflow_run_id` |
+| Parameters, seeds | seed 42, LR grid, RF settings, thresholds | `model_meta.json`, MLflow params, [evidence/train/metrics.json](evidence/train/metrics.json) |
+| Model | `cicids-flow-classifier`: `model.joblib` (one scikit-learn Pipeline = imputer + transforms + model, so preprocessing is never separated from the model) and `model_meta.json` (feature order, thresholds, lineage, versions, limitations) | [evidence/registered_model.json](evidence/registered_model.json) |
+| Deployed version | endpoint `cicids-60306303`, deployment `blue`, 100% traffic; every response includes `model_version` | [evidence/deployment.json](evidence/deployment.json) |
+
+### Input contract
+
+`POST <scoring URI>` with headers `Content-Type: application/json` and `Authorization: Bearer <endpoint key>`.
+
+The endpoint accepts **raw flow records as produced by CICFlowMeter** (one row of a CIC-IDS2017 CSV), not pre-scaled features. It applies the same cleaning as Phase 1 itself (`Infinity`/`NaN` -> missing, negative `min_seg_size_forward` -> missing, `flow_rate_missing` computed from `flow_bytes_s`), and the saved pipeline does the imputation and scaling.
+
+Body: `{"records": [ {...}, {...} ]}` with 1 to 1000 records, or one record object on its own. Each record needs these 34 fields (snake_case names, or the original CSV headers such as `" Flow Duration"` or `"Flow Bytes/s"`, which are normalised with the Phase 1 `clean_names` rule):
+
+`flow_duration, total_fwd_packets, total_backward_packets, total_length_of_fwd_packets, total_length_of_bwd_packets, flow_bytes_s, flow_packets_s, fwd_packets_s, bwd_packets_s, fwd_packet_length_max, fwd_packet_length_mean, bwd_packet_length_max, bwd_packet_length_mean, packet_length_mean, packet_length_std, down_up_ratio, flow_iat_mean, flow_iat_std, flow_iat_max, fwd_iat_mean, bwd_iat_mean, syn_flag_count, ack_flag_count, fin_flag_count, psh_flag_count, urg_flag_count, rst_flag_count, init_win_bytes_forward, init_win_bytes_backward, act_data_pkt_fwd, min_seg_size_forward, active_mean, idle_mean, protocol`
+
+| Rule | Behaviour |
+|---|---|
+| Types | number or numeric string; `null`, `"NaN"`, `"Infinity"` = missing (imputed with the training median) |
+| `id` (optional) | any string, echoed back; default is the record's position |
+| Extra fields (IPs, ports, `Label`, other CSV columns) | ignored and listed in `ignored_fields` |
+| Missing field, non-numeric value, invalid JSON, empty list, more than 1000 records | HTTP **400** `{"error": ..., "details": [...]}`, nothing is scored |
+| Unexpected server failure | HTTP 500 `{"error": ...}` |
+
+Response (HTTP 200):
+
+```json
+{"model_name": "cicids-flow-classifier", "model_version": "1", "algorithm": "random_forest",
+ "threshold": 0.43, "alert_threshold_1pct_fpr": 0.81, "n": 1, "ignored_fields": [],
+ "predictions": [{"id": "r1", "attack_probability": 0.97, "prediction": 1, "label": "MALICIOUS", "alert_1pct_fpr": true}]}
+```
+
+`prediction`/`label` use the validation Macro-F1 threshold; `alert_1pct_fpr` uses the stricter validation 1%-FPR threshold (fewer false alarms). Examples: [samples/valid_single.json](samples/valid_single.json), [samples/fixed_inputs.json](samples/fixed_inputs.json). To score rows of an original CIC-IDS2017 CSV: `python aml/call_endpoint.py --csv rows.csv`.
+
+### Deployment configuration
+
+[aml/04_deploy.py](aml/04_deploy.py): managed online endpoint `cicids-60306303` (key auth), deployment `blue`, model `cicids-flow-classifier:<version>`, environment `cicids-env:1`, scoring script [deploy/score.py](deploy/score.py), `Standard_DS2_v2` x 1 instance, default request settings. Resource names are in [aml/common.py](aml/common.py).
+
+### Run Phase 2 (step by step)
+
+Prerequisites: Phase 1 done; an Azure ML workspace in `rg-dsai3202-nuzra-60306303`; its `config.json` (workspace Overview page > *Download config.json*) saved in the repo root (git-ignored); Python 3.10+; `pip install -r aml/requirements.txt`; `az login` (or a browser sign-in opens automatically).
+
+| Step | Command / action | Time |
+|---|---|---|
+| 1 | Databricks: import and run `src/05_export_snapshot.py` (paste the storage key in cell 1, clear it after) | ~3 min |
+| 2 | `$env:AZURE_STORAGE_CONNECTION_STRING="<connection string>"` then `python aml/01_setup.py` (datastore, data asset, environment, compute) | ~2 min |
+| 3 | Commit and push, then `python aml/02_train.py` (environment image builds on first use) | ~20-30 min |
+| 4 | `python aml/03_register.py` (downloads the report to `evidence/train/`, registers the model) | ~1 min |
+| 5 | `python aml/04_deploy.py` | ~10-15 min |
+| 6 | `python aml/05_validate.py` (functional, consistency and latency evidence) | ~1 min |
+| 7 | `python aml/07_report.py` (fills the results tables above), commit `evidence/`, tag `phase2-submission` | - |
+| Demo | `python aml/call_endpoint.py samples/valid_single.json` or `--csv <file>` | seconds |
+
+`evidence/state.json` passes the job name and model version between steps.
+
+**Redeploy** (after cleanup, before the D2L window or the presentation): `python aml/04_deploy.py` then `python aml/05_validate.py`. The registered model, environment and data asset are kept, so nothing is retrained.
+
+**Cleanup:** `python aml/06_cleanup.py` deletes the endpoint (the only resource billed while idle). `python aml/06_cleanup.py --all` also deletes the compute cluster. After grading: delete the Azure ML workspace, the storage account `stdsai60306303` (rotate its keys first) and the Databricks tables.
+
+**Access.** The repository is public. The instructor can view the Azure resources through the course subscription. No keys are in the repository or its history (the notebooks contain only `PASTE_KEY_HERE`; `config.json` and `.env` are git-ignored).
+
+## Verification and resource use
+
+The results of `aml/05_validate.py` are in the Results section above and in `evidence/`:
+
+- **Functional checks** ([evidence/functional_checks.json](evidence/functional_checks.json)): 5 valid cases (single record, the fixed batch, original CSV headers with extra columns, `Infinity` rates, a bare object) must return 200; 5 invalid cases (missing field, non-numeric value, not JSON, empty list, 1,001 records) must return 400. Each case stores the request, status, response and model version.
+- **Offline vs deployed consistency** ([evidence/consistency.json](evidence/consistency.json)): the training job reloads the *saved* `model.joblib` and scores fixed inputs (5 rows per Friday label and 1 per other label, chosen by smallest `row_hash`). The same file is sent to the endpoint. Rows are matched by `id`; a row passes if the predicted class is identical and |probability difference| <= 1e-6. Both sides use the same environment, so differences should be 0.
+- **Performance** ([evidence/latency.json](evidence/latency.json)): targets are p95 <= 500 ms for one record and <= 2,000 ms for 100 records, measured from my laptop (client-observed, includes the network), 50 single calls and 10 batch calls after 3 warm-up calls.
+
+**Cost and performance choice.** Serving uses one `Standard_DS2_v2` instance (2 vCPU, 7 GB), the smallest general-purpose size offered for managed endpoints, because the model is a few hundred trees at most and one flow takes milliseconds to score; batching up to 1000 records per call raises throughput without more instances. Training uses a `Standard_DS3_v2` cluster (4 vCPU, 14 GB) with `min_instances=0` and a 120-second idle scale-down, so it costs nothing between jobs. The endpoint is billed for every hour it exists, even idle, so it is deleted between the graded windows and redeployed from the registered model with one command. No autoscaling: one instance meets the latency target for a demo load.
+
+## Contributions and reused code
+
+**Contributions.** This is a solo project. I ran every step of Phase 1 and Phase 2 in my own resource group of the course subscription.
 
 **Reused code and adaptations.** No lab code or data was reused. Knowledge and methods from Lab-3 to Lab-7 (hash manifest and safe re-ingestion, reject reasons with balanced row accounting, quality gates before publishing, versioned features with a leakage check) were applied to the CIC-IDS2017 dataset. The four code files (`src/01_ingest.py`, `src/02_etl.py`, `src/03_eda.py`, `src/04_features.py`) were drafted with the help of AI (Claude). The AI use section below covers what I asked, what it returned and what I changed.
+
+Phase 2: no lab code was copied. The Azure ML SDK v2 pattern from Lab 10 (environment, command job, model registration, managed online endpoint with a `score.py`) was adapted to this project: my own data asset and snapshot, the day-based split, threshold selection on validation, hypothesis test, input validation in `score.py`, and the consistency and latency checks. The Phase 2 files (`src/05_export_snapshot.py`, `src/06_train.py`, `deploy/score.py`, `aml/*.py`, `env/conda.yaml`) were drafted with the help of AI (Claude), see below.
 
 ## AI use
 
@@ -140,3 +268,4 @@ The first run failed because the original gate was a single 5% reject limit, and
 | ChatGPT | Ideas for a cloud-based AI project | CIC-IDS2017 attack detection with Logistic Regression and Random Forest | Refined it into a testable hypothesis with a day-based split |
 | Claude | Dataset and project ideas for my CV | Backblaze Drive Stats | Rejected it and chose CIC-IDS2017 |
 | Claude (Phase 1 session) | Help to draft the four code files (`01_ingest.py`, `02_etl.py`, `03_eda.py`, `04_features.py`) and the documentation for my Phase 1 pipeline on my hypothesis: ingestion, ETL with quality gates, catalog registration, EDA, features | Code for `01_ingest.py`, `02_etl.py`, `03_eda.py`, `04_features.py`, the feature specification, EDA write-up, this README and the lineage document, plus portal and troubleshooting instructions |I independently configured the Azure resources, implemented, executed and validated all pipeline stages, verified outputs and debugged errors in the initially drafted code. After the first ETL run failed due to blank rows, I redesigned the quality gates, excluded port-related fields from the feature set, implemented sentinel and invalid-value handling, and converted 35 invalid `min_seg_size_forward` values to null. I also refined the ETL validation logic, checked catalog registration, EDA and engineered features, and updated the documentation and lineage to reflect the final implementation. Claude was used only to assist with the initial drafting of code and documentation.|
+| Claude (Phase 2 session) | Help to plan and draft Phase 2: snapshot export, training/evaluation script, scoring script with an input contract, Azure ML setup/register/deploy/validate/cleanup scripts, README sections | Draft code for those files, a step-by-step run guide and README text; the code was tested by Claude only on synthetic data with the same columns | _TODO: what you ran, checked, fixed or changed (for example: created the workspace and compute, ran each step, fixed errors, checked the results and wrote the hypothesis outcome)_ |

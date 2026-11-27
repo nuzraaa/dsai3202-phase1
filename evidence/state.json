@@ -1,0 +1,5 @@
+{
+  "data_asset": "cicids2017-features:1",
+  "environment": "cicids-env:1",
+  "compute": "cpu-60306303"
+}

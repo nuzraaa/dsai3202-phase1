@@ -1,0 +1,17 @@
+# One environment for training AND serving, so the saved model is loaded with the same library versions.
+name: cicids-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - setuptools==69.5.1
+      - numpy==1.26.4
+      - pandas==2.2.3
+      - pyarrow==17.0.0
+      - scikit-learn==1.5.2
+      - joblib==1.4.2
+      - mlflow-skinny==2.15.1
+      - azureml-mlflow==1.58.0.post3
+      - azureml-inference-server-http==1.4.1

@@ -2,3 +2,7 @@
 *.csv
 *.zip
 __pycache__/
+config.json
+outputs/
+*.joblib
+!evidence/**/*.csv

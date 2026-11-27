@@ -1,0 +1,5 @@
+# Laptop side: scripts in aml/ (Azure ML SDK v2). Python 3.10+.
+azure-ai-ml==1.35.2
+azure-identity==1.27.0
+requests==2.32.3
+pyyaml

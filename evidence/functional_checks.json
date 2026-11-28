@@ -1,0 +1,483 @@
+{
+  "endpoint": "https://cicids-60306303.qatarcentral.inference.ml.azure.com/score",
+  "checked_at": "2026-11-28T10:57:53.874969+00:00",
+  "cases": [
+    {
+      "case": "valid_single_record",
+      "expected_status": 200,
+      "status": 200,
+      "http_status_from_endpoint": 200,
+      "model_error_reason": null,
+      "pass": true,
+      "latency_ms": 87.6,
+      "model_version": "1",
+      "request": {
+        "records": [
+          {
+            "id": "00002a7a953901b9",
+            "flow_duration": 65964134.0,
+            "total_fwd_packets": 15.0,
+            "total_backward_packets": 16.0,
+            "total_length_of_fwd_packets": 1224.0,
+            "total_length_of_bwd_packets": 7615.0,
+            "flow_bytes_s": 133.9970597,
+            "flow_packets_s": 0.469952353,
+            "fwd_packets_s": 0.2273963,
+            "bwd_packets_s": 0.242556053,
+            "fwd_packet_length_max": 843.0,
+            "fwd_packet_length_mean": 81.6,
+            "bwd_packet_length_max": 2820.0,
+            "bwd_packet_length_mean": 475.9375,
+            "packet_length_mean": 276.21875,
+            "packet_length_std": 615.8866535,
+            "down_up_ratio": 1.0,
+            "flow_iat_mean": 2198804.467,
+            "flow_iat_std": 4042704.273,
+            "flow_iat_max": 10000000.0,
+            "fwd_iat_mean": 4391323.429,
+            "bwd_iat_mean": 4390899.667,
+            "syn_flag_count": 0.0,
+            "ack_flag_count": 0.0,
+            "fin_flag_count": 0.0,
+            "psh_flag_count": 1.0,
+            "urg_flag_count": 0.0,
+            "rst_flag_count": 0.0,
+            "init_win_bytes_forward": 8192.0,
+            "init_win_bytes_backward": 122.0,
+            "act_data_pkt_fwd": 14.0,
+            "min_seg_size_forward": 20.0,
+            "active_mean": 251296.3333,
+            "idle_mean": 9995125.0,
+            "protocol": 6.0
+          }
+        ]
+      },
+      "response": {
+        "model_name": "cicids-flow-classifier",
+        "model_version": "1",
+        "algorithm": "random_forest",
+        "threshold": 0.691051838699272,
+        "alert_threshold_1pct_fpr": 0.21510155959273425,
+        "n": 1,
+        "ignored_fields": [],
+        "predictions": [
+          {
+            "id": "00002a7a953901b9",
+            "attack_probability": 2.4610664016843694e-05,
+            "prediction": 0,
+            "label": "BENIGN",
+            "alert_1pct_fpr": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "valid_batch_fixed_inputs",
+      "expected_status": 200,
+      "status": 200,
+      "http_status_from_endpoint": 200,
+      "model_error_reason": null,
+      "pass": true,
+      "latency_ms": 53.0,
+      "model_version": "1",
+      "request": "{\"records\": [{\"id\": \"00002a7a953901b9\", \"flow_duration\": 65964134.0, \"total_fwd_packets\": 15.0, \"total_backward_packets\": 16.0, \"total_length_of_fwd_packets\": 1224.0, \"total_length_of_bwd_packets\": 76",
+      "response": {
+        "model_name": "cicids-flow-classifier",
+        "model_version": "1",
+        "algorithm": "random_forest",
+        "threshold": 0.691051838699272,
+        "alert_threshold_1pct_fpr": 0.21510155959273425,
+        "n": 32,
+        "ignored_fields": [],
+        "predictions": [
+          {
+            "id": "00002a7a953901b9",
+            "attack_probability": 2.4610664016843694e-05,
+            "prediction": 0,
+            "label": "BENIGN",
+            "alert_1pct_fpr": false
+          },
+          {
+            "id": "00005e82d69e35e8",
+            "attack_probability": 7.724773859482843e-06,
+            "prediction": 0,
+            "label": "BENIGN",
+            "alert_1pct_fpr": false
+          },
+          {
+            "id": "0000a7f62aa1c986",
+            "attack_probability": 1.923396842053775e-05,
+            "prediction": 0,
+            "label": "BENIGN",
+            "alert_1pct_fpr": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "valid_original_csv_headers_extra_fields",
+      "expected_status": 200,
+      "status": 200,
+      "http_status_from_endpoint": 200,
+      "model_error_reason": null,
+      "pass": true,
+      "latency_ms": 31.8,
+      "model_version": "1",
+      "request": {
+        "records": [
+          {
+            "id": "00005e82d69e35e8",
+            " Flow Duration": 115726483.0,
+            " Total Fwd Packets": 21.0,
+            " Total Backward Packets": 18.0,
+            "Total Length of Fwd Packets": 1523.0,
+            " Total Length of Bwd Packets": 3668.0,
+            "Flow Bytes/s": 44.85576564,
+            " Flow Packets/s": 0.337001514,
+            "Fwd Packets/s": 0.181462354,
+            " Bwd Packets/s": 0.15553916,
+            " Fwd Packet Length Max": 517.0,
+            " Fwd Packet Length Mean": 72.52380952,
+            "Bwd Packet Length Max": 1398.0,
+            " Bwd Packet Length Mean": 203.7777778,
+            " Packet Length Mean": 129.775,
+            " Packet Length Std": 333.664847,
+            " Down/Up Ratio": 0.0,
+            " Flow IAT Mean": 3045433.763,
+            " Flow IAT Std": 4581075.911,
+            " Flow IAT Max": 10000000.0,
+            " Fwd IAT Mean": 5786324.15,
+            " Bwd IAT Mean": 6484250.059,
+            " SYN Flag Count": 0.0,
+            " ACK Flag Count": 0.0,
+            "FIN Flag Count": 0.0,
+            " PSH Flag Count": 1.0,
+            " URG Flag Count": 0.0,
+            " RST Flag Count": 0.0,
+            "Init_Win_bytes_forward": 8192.0,
+            " Init_Win_bytes_backward": 32.0,
+            " act_data_pkt_fwd": 20.0,
+            " min_seg_size_forward": 20.0,
+            "Active Mean": 25206.91667,
+            "Idle Mean": 9618666.417,
+            " Protocol": 6.0,
+            " Destination Port": 80,
+            " Label": "BENIGN"
+          }
+        ]
+      },
+      "response": {
+        "model_name": "cicids-flow-classifier",
+        "model_version": "1",
+        "algorithm": "random_forest",
+        "threshold": 0.691051838699272,
+        "alert_threshold_1pct_fpr": 0.21510155959273425,
+        "n": 1,
+        "ignored_fields": [
+          "destination_port",
+          "label"
+        ],
+        "predictions": [
+          {
+            "id": "00005e82d69e35e8",
+            "attack_probability": 7.724773859482843e-06,
+            "prediction": 0,
+            "label": "BENIGN",
+            "alert_1pct_fpr": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "valid_infinity_rates_as_in_raw_csv",
+      "expected_status": 200,
+      "status": 200,
+      "http_status_from_endpoint": 200,
+      "model_error_reason": null,
+      "pass": true,
+      "latency_ms": 30.9,
+      "model_version": "1",
+      "request": {
+        "records": [
+          {
+            "id": "infinity-test",
+            "flow_duration": 65964134.0,
+            "total_fwd_packets": 15.0,
+            "total_backward_packets": 16.0,
+            "total_length_of_fwd_packets": 1224.0,
+            "total_length_of_bwd_packets": 7615.0,
+            "flow_bytes_s": "Infinity",
+            "flow_packets_s": "Infinity",
+            "fwd_packets_s": 0.2273963,
+            "bwd_packets_s": 0.242556053,
+            "fwd_packet_length_max": 843.0,
+            "fwd_packet_length_mean": 81.6,
+            "bwd_packet_length_max": 2820.0,
+            "bwd_packet_length_mean": 475.9375,
+            "packet_length_mean": 276.21875,
+            "packet_length_std": 615.8866535,
+            "down_up_ratio": 1.0,
+            "flow_iat_mean": 2198804.467,
+            "flow_iat_std": 4042704.273,
+            "flow_iat_max": 10000000.0,
+            "fwd_iat_mean": 4391323.429,
+            "bwd_iat_mean": 4390899.667,
+            "syn_flag_count": 0.0,
+            "ack_flag_count": 0.0,
+            "fin_flag_count": 0.0,
+            "psh_flag_count": 1.0,
+            "urg_flag_count": 0.0,
+            "rst_flag_count": 0.0,
+            "init_win_bytes_forward": 8192.0,
+            "init_win_bytes_backward": 122.0,
+            "act_data_pkt_fwd": 14.0,
+            "min_seg_size_forward": 20.0,
+            "active_mean": 251296.3333,
+            "idle_mean": 9995125.0,
+            "protocol": 6.0
+          }
+        ]
+      },
+      "response": {
+        "model_name": "cicids-flow-classifier",
+        "model_version": "1",
+        "algorithm": "random_forest",
+        "threshold": 0.691051838699272,
+        "alert_threshold_1pct_fpr": 0.21510155959273425,
+        "n": 1,
+        "ignored_fields": [],
+        "predictions": [
+          {
+            "id": "infinity-test",
+            "attack_probability": 0.01725508361753771,
+            "prediction": 0,
+            "label": "BENIGN",
+            "alert_1pct_fpr": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "valid_bare_object_without_records",
+      "expected_status": 200,
+      "status": 200,
+      "http_status_from_endpoint": 200,
+      "model_error_reason": null,
+      "pass": true,
+      "latency_ms": 31.9,
+      "model_version": "1",
+      "request": {
+        "id": "00002a7a953901b9",
+        "flow_duration": 65964134.0,
+        "total_fwd_packets": 15.0,
+        "total_backward_packets": 16.0,
+        "total_length_of_fwd_packets": 1224.0,
+        "total_length_of_bwd_packets": 7615.0,
+        "flow_bytes_s": 133.9970597,
+        "flow_packets_s": 0.469952353,
+        "fwd_packets_s": 0.2273963,
+        "bwd_packets_s": 0.242556053,
+        "fwd_packet_length_max": 843.0,
+        "fwd_packet_length_mean": 81.6,
+        "bwd_packet_length_max": 2820.0,
+        "bwd_packet_length_mean": 475.9375,
+        "packet_length_mean": 276.21875,
+        "packet_length_std": 615.8866535,
+        "down_up_ratio": 1.0,
+        "flow_iat_mean": 2198804.467,
+        "flow_iat_std": 4042704.273,
+        "flow_iat_max": 10000000.0,
+        "fwd_iat_mean": 4391323.429,
+        "bwd_iat_mean": 4390899.667,
+        "syn_flag_count": 0.0,
+        "ack_flag_count": 0.0,
+        "fin_flag_count": 0.0,
+        "psh_flag_count": 1.0,
+        "urg_flag_count": 0.0,
+        "rst_flag_count": 0.0,
+        "init_win_bytes_forward": 8192.0,
+        "init_win_bytes_backward": 122.0,
+        "act_data_pkt_fwd": 14.0,
+        "min_seg_size_forward": 20.0,
+        "active_mean": 251296.3333,
+        "idle_mean": 9995125.0,
+        "protocol": 6.0
+      },
+      "response": {
+        "model_name": "cicids-flow-classifier",
+        "model_version": "1",
+        "algorithm": "random_forest",
+        "threshold": 0.691051838699272,
+        "alert_threshold_1pct_fpr": 0.21510155959273425,
+        "n": 1,
+        "ignored_fields": [],
+        "predictions": [
+          {
+            "id": "00002a7a953901b9",
+            "attack_probability": 2.4610664016843694e-05,
+            "prediction": 0,
+            "label": "BENIGN",
+            "alert_1pct_fpr": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "invalid_missing_field",
+      "expected_status": 400,
+      "status": 400,
+      "http_status_from_endpoint": 424,
+      "model_error_reason": "model_error",
+      "pass": true,
+      "latency_ms": 13.9,
+      "model_version": null,
+      "request": {
+        "records": [
+          {
+            "id": "00002a7a953901b9",
+            "total_fwd_packets": 15.0,
+            "total_backward_packets": 16.0,
+            "total_length_of_fwd_packets": 1224.0,
+            "total_length_of_bwd_packets": 7615.0,
+            "flow_bytes_s": 133.9970597,
+            "flow_packets_s": 0.469952353,
+            "fwd_packets_s": 0.2273963,
+            "bwd_packets_s": 0.242556053,
+            "fwd_packet_length_max": 843.0,
+            "fwd_packet_length_mean": 81.6,
+            "bwd_packet_length_max": 2820.0,
+            "bwd_packet_length_mean": 475.9375,
+            "packet_length_mean": 276.21875,
+            "packet_length_std": 615.8866535,
+            "down_up_ratio": 1.0,
+            "flow_iat_mean": 2198804.467,
+            "flow_iat_std": 4042704.273,
+            "flow_iat_max": 10000000.0,
+            "fwd_iat_mean": 4391323.429,
+            "bwd_iat_mean": 4390899.667,
+            "syn_flag_count": 0.0,
+            "ack_flag_count": 0.0,
+            "fin_flag_count": 0.0,
+            "psh_flag_count": 1.0,
+            "urg_flag_count": 0.0,
+            "rst_flag_count": 0.0,
+            "init_win_bytes_forward": 8192.0,
+            "init_win_bytes_backward": 122.0,
+            "act_data_pkt_fwd": 14.0,
+            "min_seg_size_forward": 20.0,
+            "active_mean": 251296.3333,
+            "idle_mean": 9995125.0,
+            "protocol": 6.0
+          }
+        ]
+      },
+      "response": {
+        "error": "invalid input",
+        "details": [
+          "record 0: missing fields ['flow_duration']"
+        ]
+      }
+    },
+    {
+      "case": "invalid_non_numeric_value",
+      "expected_status": 400,
+      "status": 400,
+      "http_status_from_endpoint": 424,
+      "model_error_reason": "model_error",
+      "pass": true,
+      "latency_ms": 13.0,
+      "model_version": null,
+      "request": {
+        "records": [
+          {
+            "id": "00002a7a953901b9",
+            "flow_duration": 65964134.0,
+            "total_fwd_packets": "abc",
+            "total_backward_packets": 16.0,
+            "total_length_of_fwd_packets": 1224.0,
+            "total_length_of_bwd_packets": 7615.0,
+            "flow_bytes_s": 133.9970597,
+            "flow_packets_s": 0.469952353,
+            "fwd_packets_s": 0.2273963,
+            "bwd_packets_s": 0.242556053,
+            "fwd_packet_length_max": 843.0,
+            "fwd_packet_length_mean": 81.6,
+            "bwd_packet_length_max": 2820.0,
+            "bwd_packet_length_mean": 475.9375,
+            "packet_length_mean": 276.21875,
+            "packet_length_std": 615.8866535,
+            "down_up_ratio": 1.0,
+            "flow_iat_mean": 2198804.467,
+            "flow_iat_std": 4042704.273,
+            "flow_iat_max": 10000000.0,
+            "fwd_iat_mean": 4391323.429,
+            "bwd_iat_mean": 4390899.667,
+            "syn_flag_count": 0.0,
+            "ack_flag_count": 0.0,
+            "fin_flag_count": 0.0,
+            "psh_flag_count": 1.0,
+            "urg_flag_count": 0.0,
+            "rst_flag_count": 0.0,
+            "init_win_bytes_forward": 8192.0,
+            "init_win_bytes_backward": 122.0,
+            "act_data_pkt_fwd": 14.0,
+            "min_seg_size_forward": 20.0,
+            "active_mean": 251296.3333,
+            "idle_mean": 9995125.0,
+            "protocol": 6.0
+          }
+        ]
+      },
+      "response": {
+        "error": "invalid input",
+        "details": [
+          "record 0: field 'total_fwd_packets' must be a number, got 'abc'"
+        ]
+      }
+    },
+    {
+      "case": "invalid_not_json",
+      "expected_status": 400,
+      "status": 400,
+      "http_status_from_endpoint": 424,
+      "model_error_reason": "model_error",
+      "pass": true,
+      "latency_ms": 16.7,
+      "model_version": null,
+      "request": "this is not json",
+      "response": {
+        "error": "request body is not valid JSON"
+      }
+    },
+    {
+      "case": "invalid_empty_records",
+      "expected_status": 400,
+      "status": 400,
+      "http_status_from_endpoint": 424,
+      "model_error_reason": "model_error",
+      "pass": true,
+      "latency_ms": 13.8,
+      "model_version": null,
+      "request": {
+        "records": []
+      },
+      "response": {
+        "error": "'records' must be a non-empty list"
+      }
+    },
+    {
+      "case": "invalid_too_many_records",
+      "expected_status": 400,
+      "status": 400,
+      "http_status_from_endpoint": 424,
+      "model_error_reason": "model_error",
+      "pass": true,
+      "latency_ms": 68.2,
+      "model_version": null,
+      "request": "{\"records\": [{\"id\": \"00002a7a953901b9\", \"flow_duration\": 65964134.0, \"total_fwd_packets\": 15.0, \"total_backward_packets\": 16.0, \"total_length_of_fwd_packets\": 1224.0, \"total_length_of_bwd_packets\": 76",
+      "response": {
+        "error": "too many records: 1001 (max 1000)"
+      }
+    }
+  ]
+}

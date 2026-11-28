@@ -161,12 +161,76 @@ The forest is capped (depth 16, at least 10 rows per leaf, half the rows per tre
 Generated from the saved evidence by `aml/07_report.py` (do not edit by hand):
 
 <!-- RESULTS:START -->
-_Run `python aml/07_report.py` after training and validation to fill this section._
+Training job `frank_rocket_t72dygj8z2`, commit `123edc40cc`, data `cicids2017-features:1` (rows: train 1,702,249, val 424,983, test 703,193), seed 42, scikit-learn 1.5.2. Total job time 5.5 min.
+
+**Model choice on validation.** LR `C` grid: C=0.01: 0.9078, C=0.1: 0.9112, C=1.0: 0.9118. Selected model (highest validation Macro-F1): **Random Forest**.
+
+| Model | Val Macro-F1 | Threshold (Macro-F1) | Threshold (1% FPR) | **Test Macro-F1** | Test recall @ val 1%-FPR threshold | Test FPR there | Test PR-AUC |
+|---|---|---|---|---|---|---|---|
+| Always-benign | 0.4665 | 0.5000 | 0.5000 | **0.3707** | 0.00% | 0.00% | n/a |
+| Logistic Regression | 0.9118 | 0.8210 | 0.9345 | **0.6657** | 29.51% | 0.53% | 0.8189 |
+| Random Forest (selected) | 0.9968 | 0.6911 | 0.2151 | **0.4469** | 28.28% | 1.19% | 0.7966 |
+
+**Per-family results on the Friday test set** (recall for attacks, false-positive rate for BENIGN, at each model's Macro-F1 threshold):
+
+| Label | Rows | Logistic Regression | Random Forest |
+|---|---|---|---|
+| BENIGN | 414,270 | 2.03% | 0.08% |
+| Bot | 1,966 | 24.92% | 0.00% |
+| DDoS | 128,027 | 81.43% | 16.69% |
+| PortScan | 158,930 | 0.31% | 0.07% |
+
+**Hypothesis: REFUTED.**
+
+| Criterion (from the hypothesis document) | Result | Met |
+|---|---|---|
+| RF Macro-F1 at least 0.05 above LR | RF 0.4469 vs LR 0.6657: difference -0.2188 (bootstrap 95% CI -0.2199 to -0.2176) | no |
+| Higher attack recall at the 1%-FPR threshold | RF 28.28% vs LR 29.51% | no |
+| Better on at least 2 of Bot, PortScan, DDoS | Bot: RF not better, PortScan: RF not better, DDoS: RF not better | no |
+
+**Leakage check (random split vs day split, same RF settings, 300,000 sampled rows).** Random split Macro-F1 0.9949, PR-AUC 0.9992; day split (Friday) Macro-F1 0.6184, PR-AUC 0.7966 (both at threshold 0.5).
+
+**Error slices (Random Forest, Friday test, Macro-F1 threshold):**
+
+| Slice | Rows | Attacks | Attack recall | Benign FPR |
+|---|---|---|---|---|
+| TCP (protocol 6) | 514,224 | 288,916 | 7.43% | 0.14% |
+| UDP (protocol 17) | 188,662 | 1 | 0.00% | 0.00% |
+| zero-duration flows (flow_rate_missing=1) | 527 | 138 | 0.00% | 0.51% |
+| no backward packets | 97,131 | 46,588 | 0.15% | 0.39% |
+
+Representative errors (10 lowest-scored missed attacks, 10 highest-scored false alarms): [evidence/train/error_examples.csv](evidence/train/error_examples.csv).
+
+**Registered model:** `cicids-flow-classifier` version **1** (training job `frank_rocket_t72dygj8z2`). Tags: `algorithm`, `git_commit`, `training_job`, `mlflow_run_id`, `data_asset`, `feature_version`, `source_delta_version`, `test_macro_f1`, `test_recall_at_1pct_fpr_thr`, `decision_threshold`, `hypothesis`, `sklearn`, `limitations`. [evidence/registered_model.json](evidence/registered_model.json)
+
+**Deployment:** endpoint `cicids-60306303`, deployment `blue` (100% traffic), model `cicids-flow-classifier:1`, Standard_DS2_v2 x1, state Succeeded, deployed 2026-11-28T10:48 UTC. [evidence/deployment.json](evidence/deployment.json)
+
+**Functional checks:** 10/10 passed ([evidence/functional_checks.json](evidence/functional_checks.json)).
+
+| Case | Expected (score.py) | Got (score.py) | HTTP from endpoint | Pass |
+|---|---|---|---|---|
+| valid_single_record | 200 | 200 | 200 | yes |
+| valid_batch_fixed_inputs | 200 | 200 | 200 | yes |
+| valid_original_csv_headers_extra_fields | 200 | 200 | 200 | yes |
+| valid_infinity_rates_as_in_raw_csv | 200 | 200 | 200 | yes |
+| valid_bare_object_without_records | 200 | 200 | 200 | yes |
+| invalid_missing_field | 400 | 400 | 424 | yes |
+| invalid_non_numeric_value | 400 | 400 | 424 | yes |
+| invalid_not_json | 400 | 400 | 424 | yes |
+| invalid_empty_records | 400 | 400 | 424 | yes |
+| invalid_too_many_records | 400 | 400 | 424 | yes |
+
+Azure managed endpoints return a non-200 answer from `score.py` as HTTP 424 and keep the original code in the `ms-azureml-model-error-statuscode` header, so a 400 from `score.py` arrives as 424 + header 400.
+
+**Offline vs deployed consistency:** 32 fixed inputs matched by `id`, tolerance |diff| <= 1e-06 and identical predicted class. Max |diff| = 1.11e-16, mismatches = 0 -> **PASS** (model version 1). [evidence/consistency.json](evidence/consistency.json)
+
+**Latency (client-observed, laptop, sequential HTTPS calls (requests.Session)):** single record p50 40.1 ms, p95 42.8 ms (target <= 500 ms: met); 100-record batch p50 52.8 ms, p95 62.8 ms (target <= 2000 ms: met), about 1838.2 records/s. [evidence/latency.json](evidence/latency.json)
+
 <!-- RESULTS:END -->
 
 ### Hypothesis outcome and limitations
 
-> **TODO (write after the run, 4 to 6 sentences):** state SUPPORTED/REFUTED with the three numbers from the table above; explain *why* using the per-family table (which Friday families were caught and which were missed, and that Bot, PortScan and DDoS never appear in training); compare the random-split result with the day-split result and say whether the gap is leakage or the unseen-attack effect; mention the test FPR at the 1%-FPR threshold.
+**Outcome: REFUTED.** On the Friday test set the Random Forest reached Macro-F1 0.447 versus 0.666 for Logistic Regression (difference -0.219, bootstrap 95% CI -0.220 to -0.218). Its attack recall at the validation 1%-FPR threshold was slightly lower (28.3% vs 29.5%), and it was not better on any of Bot, PortScan or DDoS, so none of the three criteria were met. On validation (Monday to Thursday, the same attack families as training) the forest was almost perfect (Macro-F1 0.997 vs 0.912), which is why it was selected and deployed. On Friday's unseen families it gives low attack probabilities, so its validation threshold (0.69) flags only 7.4% of attacks (DDoS 16.7%, Bot 0%), while the smoother linear score of Logistic Regression transferred better (DDoS 81%, Bot 25%). Neither model detects PortScan (at most 0.3% recall): these are short TCP probes, often with no backward packets, that look like benign failed connections (the "no backward packets" slice has 0.15% recall). The random split reaches Macro-F1 0.995 versus 0.618 on the day split; since every row is unique by `row_hash` and the gap matches the drop on unseen families, I attribute it to unseen attack types (a random split lets the model see Friday attacks) rather than to row leakage. The forest's 1%-FPR threshold produced 1.19% FPR on Friday, showing that thresholds drift on new data. As planned, the deployed model was chosen on validation and was not changed after seeing the test results.
 
 Limitations:
 - Bot, PortScan and DDoS appear only on Friday, so the test measures detection of **unseen attack types**; results on known attack types would be higher.
@@ -203,8 +267,8 @@ Body: `{"records": [ {...}, {...} ]}` with 1 to 1000 records, or one record obje
 | Types | number or numeric string; `null`, `"NaN"`, `"Infinity"` = missing (imputed with the training median) |
 | `id` (optional) | any string, echoed back; default is the record's position |
 | Extra fields (IPs, ports, `Label`, other CSV columns) | ignored and listed in `ignored_fields` |
-| Missing field, non-numeric value, invalid JSON, empty list, more than 1000 records | HTTP **400** `{"error": ..., "details": [...]}`, nothing is scored |
-| Unexpected server failure | HTTP 500 `{"error": ...}` |
+| Missing field, non-numeric value, invalid JSON, empty list, more than 1000 records | `score.py` returns **400** `{"error": ..., "details": [...]}`, nothing is scored. Azure managed endpoints pass any non-200 answer on as HTTP **424** with header `ms-azureml-model-error-statuscode: 400` and the same error body |
+| Unexpected server failure | `score.py` returns 500 `{"error": ...}` (arrives as 424 with header 500) |
 
 Response (HTTP 200):
 
@@ -247,7 +311,7 @@ Prerequisites: Phase 1 done; an Azure ML workspace in `rg-dsai3202-nuzra-6030630
 
 The results of `aml/05_validate.py` are in the Results section above and in `evidence/`:
 
-- **Functional checks** ([evidence/functional_checks.json](evidence/functional_checks.json)): 5 valid cases (single record, the fixed batch, original CSV headers with extra columns, `Infinity` rates, a bare object) must return 200; 5 invalid cases (missing field, non-numeric value, not JSON, empty list, 1,001 records) must return 400. Each case stores the request, status, response and model version.
+- **Functional checks** ([evidence/functional_checks.json](evidence/functional_checks.json)): 5 valid cases (single record, the fixed batch, original CSV headers with extra columns, `Infinity` rates, a bare object) must return 200; 5 invalid cases (missing field, non-numeric value, not JSON, empty list, 1,001 records) must get 400 from `score.py` (delivered by Azure as HTTP 424 with header `ms-azureml-model-error-statuscode: 400`). Each case stores the request, status, response and model version.
 - **Offline vs deployed consistency** ([evidence/consistency.json](evidence/consistency.json)): the training job reloads the *saved* `model.joblib` and scores fixed inputs (5 rows per Friday label and 1 per other label, chosen by smallest `row_hash`). The same file is sent to the endpoint. Rows are matched by `id`; a row passes if the predicted class is identical and |probability difference| <= 1e-6. Both sides use the same environment, so differences should be 0.
 - **Performance** ([evidence/latency.json](evidence/latency.json)): targets are p95 <= 500 ms for one record and <= 2,000 ms for 100 records, measured from my laptop (client-observed, includes the network), 50 single calls and 10 batch calls after 3 warm-up calls.
 

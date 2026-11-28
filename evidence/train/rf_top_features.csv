@@ -1,0 +1,16 @@
+,importance
+bwd_packets_s,0.09876611626527568
+bwd_packet_length_mean,0.096889556603872
+bwd_packet_length_max,0.08779473835997009
+packet_length_std,0.08619148866194866
+packet_length_mean,0.08095166162536087
+init_win_bytes_forward,0.06088259195687499
+flow_bytes_s,0.04553251194863773
+flow_iat_max,0.04304685736615716
+total_length_of_bwd_packets,0.04288853063344021
+init_win_bytes_backward,0.04121670268845554
+fwd_packet_length_max,0.03152881698660446
+min_seg_size_forward,0.02965826603406314
+fwd_packet_length_mean,0.028976195527237136
+total_backward_packets,0.026171542807366457
+flow_iat_mean,0.025328803042408112

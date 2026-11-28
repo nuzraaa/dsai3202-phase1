@@ -1,0 +1,22 @@
+{
+  "name": "cicids-flow-classifier",
+  "version": "1",
+  "id": "/subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/resourceGroups/rg-dsai3202-nuzra-60306303/providers/Microsoft.MachineLearningServices/workspaces/mlwdsai320260306303/models/cicids-flow-classifier/versions/1",
+  "path": "azureml://subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/resourceGroups/rg-dsai3202-nuzra-60306303/workspaces/mlwdsai320260306303/datastores/workspaceartifactstore/paths/ExperimentRun/dcid.frank_rocket_t72dygj8z2/outputs/model",
+  "tags": {
+    "algorithm": "random_forest",
+    "git_commit": "123edc40cca4e7cee24c62392bc76c3c9fea4cf8",
+    "training_job": "frank_rocket_t72dygj8z2",
+    "mlflow_run_id": "frank_rocket_t72dygj8z2",
+    "data_asset": "cicids2017-features:1",
+    "feature_version": "v1",
+    "source_delta_version": "3",
+    "test_macro_f1": "0.4469",
+    "test_recall_at_1pct_fpr_thr": "0.2828",
+    "decision_threshold": "0.691052",
+    "hypothesis": "REFUTED",
+    "sklearn": "1.5.2",
+    "limitations": "Friday attack families (Bot, PortScan, DDoS) are unseen in training; thresholds come from Mon-Thu validation; single lab network (2017); classifies completed CICFlowMeter flows only."
+  },
+  "training_job": "frank_rocket_t72dygj8z2"
+}

@@ -99,10 +99,14 @@ if fun:
     ok = sum(x["pass"] for x in fun["cases"])
     L.append(f"**Functional checks:** {ok}/{len(fun['cases'])} passed ([evidence/functional_checks.json](evidence/functional_checks.json)).")
     L.append("")
-    L.append("| Case | Expected | Got | Pass |")
-    L.append("|---|---|---|---|")
+    L.append("| Case | Expected (score.py) | Got (score.py) | HTTP from endpoint | Pass |")
+    L.append("|---|---|---|---|---|")
     for x in fun["cases"]:
-        L.append(f"| {x['case']} | {x['expected_status']} | {x['status']} | {'yes' if x['pass'] else 'NO'} |")
+        L.append(f"| {x['case']} | {x['expected_status']} | {x['status']} | {x.get('http_status_from_endpoint', x['status'])} | "
+                 f"{'yes' if x['pass'] else 'NO'} |")
+    L.append("")
+    L.append("Azure managed endpoints return a non-200 answer from `score.py` as HTTP 424 and keep the original code "
+             "in the `ms-azureml-model-error-statuscode` header, so a 400 from `score.py` arrives as 424 + header 400.")
     L.append("")
 if con:
     L.append(f"**Offline vs deployed consistency:** {con['rows']} fixed inputs matched by `id`, tolerance |diff| <= {con['tolerance_abs']:g} "

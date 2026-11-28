@@ -1,0 +1,26 @@
+{
+  "model_version": "1",
+  "measured_at": "2026-11-28T10:57:56.597214+00:00",
+  "client": "laptop, sequential HTTPS calls (requests.Session)",
+  "single_record": {
+    "calls": 50,
+    "ok": 50,
+    "p50_ms": 40.1,
+    "p95_ms": 42.8,
+    "max_ms": 49.2,
+    "mean_ms": 39.8,
+    "target_p95_ms": 500,
+    "meets_target": true
+  },
+  "batch_100_records": {
+    "calls": 10,
+    "ok": 10,
+    "p50_ms": 52.8,
+    "p95_ms": 62.8,
+    "max_ms": 62.8,
+    "mean_ms": 54.4,
+    "target_p95_ms": 2000,
+    "meets_target": true,
+    "throughput_records_per_s": 1838.2
+  }
+}

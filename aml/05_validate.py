@@ -38,7 +38,12 @@ else:
 session = requests.Session()
 
 
+LAST = {}
+
+
 def call(body: str):
+    """Returns (status from score.py, parsed body, ms). Azure managed endpoints wrap a non-200 answer from
+    score.py in HTTP 424 and put the original code in the ms-azureml-model-error-statuscode header."""
     t0 = time.perf_counter()
     r = session.post(uri, data=body.encode(), headers=headers, timeout=60)
     ms = (time.perf_counter() - t0) * 1000
@@ -48,7 +53,10 @@ def call(body: str):
             out = json.loads(out)
     except Exception:
         out = r.text
-    return r.status_code, out, ms
+    model_status = int(r.headers.get("ms-azureml-model-error-statuscode", r.status_code))
+    LAST.update(http_status=r.status_code, model_status=model_status,
+                model_error_reason=r.headers.get("ms-azureml-model-error-reason"))
+    return model_status, out, ms
 
 
 fixed = json.loads((ROOT / "samples" / "fixed_inputs.json").read_text())
@@ -81,12 +89,15 @@ for name, body, expected in cases:
     ok = status == expected
     preview = out if not (isinstance(out, dict) and "predictions" in out) else {
         **{k: v for k, v in out.items() if k != "predictions"}, "predictions": out["predictions"][:3]}
-    results.append({"case": name, "expected_status": expected, "status": status, "pass": ok,
+    results.append({"case": name, "expected_status": expected, "status": status,
+                    "http_status_from_endpoint": LAST["http_status"],
+                    "model_error_reason": LAST["model_error_reason"], "pass": ok,
                     "latency_ms": round(ms, 1),
                     "model_version": out.get("model_version") if isinstance(out, dict) else None,
                     "request": json.loads(body) if body.startswith("{") and len(body) < 20000 else body[:200],
                     "response": preview})
-    print(f"{'PASS' if ok else 'FAIL'}  {name:42s} status {status} (expected {expected})")
+    print(f"{'PASS' if ok else 'FAIL'}  {name:42s} score.py status {status} (expected {expected}), "
+          f"HTTP {LAST['http_status']}")
 write_json(EVIDENCE / "functional_checks.json",
            {"endpoint": uri, "checked_at": datetime.now(timezone.utc).isoformat(), "cases": results})
 

@@ -1,0 +1,5 @@
+slice,rows,attacks,attack_recall,benign_fpr
+TCP (protocol 6),514224,288916,0.0743122568497418,0.0014069629129902178
+UDP (protocol 17),188662,1,0.0,0.0
+zero-duration flows (flow_rate_missing=1),527,138,0.0,0.005141388174807198
+no backward packets,97131,46588,0.0014596033313299562,0.0038581010228913993

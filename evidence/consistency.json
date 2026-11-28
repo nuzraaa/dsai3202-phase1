@@ -1,0 +1,331 @@
+{
+  "model_version": "1",
+  "rows": 32,
+  "tolerance_abs": 1e-06,
+  "max_abs_diff": 1.1102230246251565e-16,
+  "mismatches": 0,
+  "pass": true,
+  "matched_by": "id",
+  "detail": [
+    {
+      "id": "00002a7a953901b9",
+      "true_label": "BENIGN",
+      "offline_probability": 2.4610664016843694e-05,
+      "deployed_probability": 2.4610664016843694e-05,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "00005e82d69e35e8",
+      "true_label": "BENIGN",
+      "offline_probability": 7.724773859482843e-06,
+      "deployed_probability": 7.724773859482843e-06,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "0000a7f62aa1c986",
+      "true_label": "BENIGN",
+      "offline_probability": 1.923396842053775e-05,
+      "deployed_probability": 1.923396842053775e-05,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "0000dae5fca4072a",
+      "true_label": "BENIGN",
+      "offline_probability": 7.988746100187102e-06,
+      "deployed_probability": 7.988746100187102e-06,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "0000e80f73555254",
+      "true_label": "BENIGN",
+      "offline_probability": 3.695102853476806e-05,
+      "deployed_probability": 3.695102853476806e-05,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "0008bd540eeeadb2",
+      "true_label": "Bot",
+      "offline_probability": 0.024382520443088015,
+      "deployed_probability": 0.024382520443088015,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "001481d8f187be89",
+      "true_label": "Bot",
+      "offline_probability": 0.004264322373687422,
+      "deployed_probability": 0.004264322373687422,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "001d72a45ae36a0b",
+      "true_label": "Bot",
+      "offline_probability": 0.018808939145894092,
+      "deployed_probability": 0.018808939145894092,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "0040ecab3a5831b6",
+      "true_label": "Bot",
+      "offline_probability": 1.923396842053775e-05,
+      "deployed_probability": 1.923396842053775e-05,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "00430d8246ca8867",
+      "true_label": "Bot",
+      "offline_probability": 5.528691621352971e-05,
+      "deployed_probability": 5.528691621352971e-05,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "000091f523abc3fb",
+      "true_label": "DDoS",
+      "offline_probability": 0.6440776522540926,
+      "deployed_probability": 0.6440776522540926,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "000155d30eea33ae",
+      "true_label": "DDoS",
+      "offline_probability": 0.6406384995353327,
+      "deployed_probability": 0.6406384995353327,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "0001bbc0d6828b26",
+      "true_label": "DDoS",
+      "offline_probability": 0.010334577728243475,
+      "deployed_probability": 0.010334577728243475,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "000213e9a379c140",
+      "true_label": "DDoS",
+      "offline_probability": 0.6406064553272677,
+      "deployed_probability": 0.6406064553272677,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "00021d99920482d2",
+      "true_label": "DDoS",
+      "offline_probability": 0.7381166813619577,
+      "deployed_probability": 0.7381166813619577,
+      "abs_diff": 0.0,
+      "offline_prediction": 1,
+      "deployed_prediction": 1,
+      "match": true
+    },
+    {
+      "id": "0000866a3c5279af",
+      "true_label": "PortScan",
+      "offline_probability": 0.03159342505852478,
+      "deployed_probability": 0.03159342505852478,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "000090bfadb28433",
+      "true_label": "PortScan",
+      "offline_probability": 1.923396842053775e-05,
+      "deployed_probability": 1.923396842053775e-05,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "0000b7d557c42c08",
+      "true_label": "PortScan",
+      "offline_probability": 1.923396842053775e-05,
+      "deployed_probability": 1.923396842053775e-05,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "0000d64e079c8d5e",
+      "true_label": "PortScan",
+      "offline_probability": 1.923396842053775e-05,
+      "deployed_probability": 1.923396842053775e-05,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "00016ca1e2841709",
+      "true_label": "PortScan",
+      "offline_probability": 0.01671865561493221,
+      "deployed_probability": 0.01671865561493221,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "00001461c765c452",
+      "true_label": "BENIGN",
+      "offline_probability": 0.00015502710550608116,
+      "deployed_probability": 0.00015502710550608116,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "00064fa17c0113e8",
+      "true_label": "DoS GoldenEye",
+      "offline_probability": 0.9932290983282686,
+      "deployed_probability": 0.9932290983282686,
+      "abs_diff": 0.0,
+      "offline_prediction": 1,
+      "deployed_prediction": 1,
+      "match": true
+    },
+    {
+      "id": "00029df13a5a480d",
+      "true_label": "DoS Hulk",
+      "offline_probability": 1.0,
+      "deployed_probability": 1.0,
+      "abs_diff": 0.0,
+      "offline_prediction": 1,
+      "deployed_prediction": 1,
+      "match": true
+    },
+    {
+      "id": "00173d423fd59a03",
+      "true_label": "DoS Slowhttptest",
+      "offline_probability": 0.9860382717676073,
+      "deployed_probability": 0.9860382717676072,
+      "abs_diff": 1.1102230246251565e-16,
+      "offline_prediction": 1,
+      "deployed_prediction": 1,
+      "match": true
+    },
+    {
+      "id": "0019602a0b3b4040",
+      "true_label": "DoS slowloris",
+      "offline_probability": 0.9941406657724557,
+      "deployed_probability": 0.9941406657724556,
+      "abs_diff": 1.1102230246251565e-16,
+      "offline_prediction": 1,
+      "deployed_prediction": 1,
+      "match": true
+    },
+    {
+      "id": "002d9bdabda7011b",
+      "true_label": "FTP-Patator",
+      "offline_probability": 0.9997246751462021,
+      "deployed_probability": 0.9997246751462021,
+      "abs_diff": 0.0,
+      "offline_prediction": 1,
+      "deployed_prediction": 1,
+      "match": true
+    },
+    {
+      "id": "095ebf5505b3d2ab",
+      "true_label": "Heartbleed",
+      "offline_probability": 0.5788024129229531,
+      "deployed_probability": 0.5788024129229531,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "5561fb60e9e47338",
+      "true_label": "Infiltration",
+      "offline_probability": 0.00014530110775468402,
+      "deployed_probability": 0.00014530110775468402,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "0004db01b3a592ff",
+      "true_label": "SSH-Patator",
+      "offline_probability": 0.9045577574418329,
+      "deployed_probability": 0.9045577574418329,
+      "abs_diff": 0.0,
+      "offline_prediction": 1,
+      "deployed_prediction": 1,
+      "match": true
+    },
+    {
+      "id": "0028210de8cea7e4",
+      "true_label": "Web Attack - Brute Force",
+      "offline_probability": 0.6587686746895537,
+      "deployed_probability": 0.6587686746895537,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "22c29a375944e609",
+      "true_label": "Web Attack - Sql Injection",
+      "offline_probability": 0.29927120091833587,
+      "deployed_probability": 0.29927120091833587,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    },
+    {
+      "id": "014e8912107a43fa",
+      "true_label": "Web Attack - XSS",
+      "offline_probability": 0.6863882132903312,
+      "deployed_probability": 0.6863882132903312,
+      "abs_diff": 0.0,
+      "offline_prediction": 0,
+      "deployed_prediction": 0,
+      "match": true
+    }
+  ]
+}

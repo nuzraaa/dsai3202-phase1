@@ -48,7 +48,8 @@ ms = (time.perf_counter() - t0) * 1000
 out = r.json()
 if isinstance(out, str):
     out = json.loads(out)
-print(f"HTTP {r.status_code} in {ms:.0f} ms | endpoint {NAMES['endpoint']}")
+code = r.headers.get("ms-azureml-model-error-statuscode")
+print(f"HTTP {r.status_code}{f' (score.py returned {code})' if code else ''} in {ms:.0f} ms | endpoint {NAMES['endpoint']}")
 if r.status_code != 200:
     print(json.dumps(out, indent=2))
     sys.exit(1)

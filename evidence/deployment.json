@@ -1,0 +1,15 @@
+{
+  "endpoint": "cicids-60306303",
+  "scoring_uri": "https://cicids-60306303.qatarcentral.inference.ml.azure.com/score",
+  "auth_mode": "key",
+  "traffic": {
+    "blue": 100
+  },
+  "deployment": "blue",
+  "model": "/subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/resourceGroups/rg-dsai3202-nuzra-60306303/providers/Microsoft.MachineLearningServices/workspaces/mlwdsai320260306303/models/cicids-flow-classifier/versions/1",
+  "environment": "/subscriptions/0b475409-9d7c-4dff-a07b-084eff651874/resourceGroups/rg-dsai3202-nuzra-60306303/providers/Microsoft.MachineLearningServices/workspaces/mlwdsai320260306303/environments/cicids-env/versions/1",
+  "instance_type": "Standard_DS2_v2",
+  "instance_count": 1,
+  "provisioning_state": "Succeeded",
+  "deployed_at": "2026-11-28T10:48:52.632449+00:00"
+}

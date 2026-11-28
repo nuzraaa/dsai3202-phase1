@@ -29,14 +29,24 @@ except ResourceNotFoundError:
         name=NAMES["endpoint"], auth_mode="key",
         description="CIC-IDS2017 benign vs malicious flow classifier (DSAI3202, 60306303)")).result()
 
-print(f"deploying {model_ref} to {NAMES['endpoint']}/{NAMES['deployment']} on {NAMES['instance_type']} ...")
-dep = ManagedOnlineDeployment(
-    name=NAMES["deployment"], endpoint_name=NAMES["endpoint"], model=model_ref,
-    environment=f"azureml:{NAMES['environment']}:{NAMES['env_version']}",
-    code_configuration=CodeConfiguration(code=str(ROOT / "deploy"), scoring_script="score.py"),
-    instance_type=NAMES["instance_type"], instance_count=1,
-)
-ml.online_deployments.begin_create_or_update(dep).result()
+existing = None
+try:
+    existing = ml.online_deployments.get(NAMES["deployment"], NAMES["endpoint"])
+except ResourceNotFoundError:
+    pass
+same_model = existing is not None and str(existing.model).rstrip("/").endswith(
+    f"/models/{NAMES['model']}/versions/{args.version}")
+if same_model and existing.provisioning_state == "Succeeded":
+    print(f"deployment {NAMES['deployment']} already runs {NAMES['model']}:{args.version} (Succeeded), not redeploying")
+else:
+    print(f"deploying {model_ref} to {NAMES['endpoint']}/{NAMES['deployment']} on {NAMES['instance_type']} ...")
+    dep = ManagedOnlineDeployment(
+        name=NAMES["deployment"], endpoint_name=NAMES["endpoint"], model=model_ref,
+        environment=f"azureml:{NAMES['environment']}:{NAMES['env_version']}",
+        code_configuration=CodeConfiguration(code=str(ROOT / "deploy"), scoring_script="score.py"),
+        instance_type=NAMES["instance_type"], instance_count=1,
+    )
+    ml.online_deployments.begin_create_or_update(dep).result()
 
 ep = ml.online_endpoints.get(NAMES["endpoint"])
 ep.traffic = {NAMES["deployment"]: 100}

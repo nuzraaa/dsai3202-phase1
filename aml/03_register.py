@@ -26,8 +26,13 @@ if job.status != "Completed":
 
 # 1. Download job artifacts (./outputs of the job)
 dl = ROOT / "outputs" / args.job
-ml.jobs.download(name=args.job, download_path=str(dl), all=True)
-found = {p.name: p for p in dl.rglob("*") if p.is_file()}
+try:
+    ml.jobs.download(name=args.job, download_path=str(dl), all=True)
+except Exception as e:  # some workspaces fail here (storage key/SAS); fall back to a manual download
+    print(f"Automatic download failed ({type(e).__name__}: {e}).")
+    print(f"Manual fallback: in Studio open the job > Outputs + logs, download the 'outputs' folder,")
+    print(f"and put its contents (model/ and report/) in: {dl}")
+found = {p.name: p for p in dl.rglob("*") if p.is_file()} if dl.exists() else {}
 need = ["metrics.json", "model_meta.json", "fixed_inputs.json", "offline_predictions.json"]
 missing = [n for n in need if n not in found]
 if missing:

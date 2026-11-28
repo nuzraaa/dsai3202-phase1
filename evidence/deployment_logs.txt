@@ -1,0 +1,77 @@
+Instance status:
+SystemSetup: Succeeded
+UserContainerImagePull: Succeeded
+ModelDownload: Succeeded
+UserContainerStart: Succeeded
+
+Container events:
+Kind: Pod, Name: Downloading, Type: Normal, Time: 2026-11-27T18:04:24.696398Z, Message: Start downloading models
+Kind: Pod, Name: Pulling, Type: Normal, Time: 2026-11-27T18:04:25.052514Z, Message: Start pulling container image
+Kind: Pod, Name: Pulled, Type: Normal, Time: 2026-11-27T18:05:14.854464Z, Message: Container image is pulled successfully
+Kind: Pod, Name: Downloaded, Type: Normal, Time: 2026-11-27T18:05:14.854464Z, Message: Models are downloaded successfully
+Kind: Pod, Name: Created, Type: Normal, Time: 2026-11-27T18:05:14.891074Z, Message: Created container inference-server
+Kind: Pod, Name: Started, Type: Normal, Time: 2026-11-27T18:05:14.934693Z, Message: Started container inference-server
+Kind: Pod, Name: ContainerReady, Type: Normal, Time: 2026-11-27T18:05:28.610628106Z, Message: Container is ready
+
+Container logs:
+2026-11-28 10:43:54,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:43:54 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:43:54,234 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:43:54 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:44:04,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:44:04 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:44:04,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:44:04 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:44:14,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:44:14 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:44:14,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:44:14 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:44:24,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:44:24 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:44:24,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:44:24 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:44:34,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:44:34 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:44:34,234 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:44:34 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:44:44,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:44:44 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:44:44,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:44:44 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:44:54,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:44:54 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:44:54,234 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:44:54 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:45:04,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:45:04 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:45:04,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:45:04 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:45:14,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:45:14 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:45:14,234 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:45:14 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:45:24,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:45:24 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:45:24,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:45:24 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:45:34,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:45:34 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:45:34,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:45:34 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:45:44,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:45:44 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:45:44,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:45:44 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:45:54,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:45:54 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:45:54,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:45:54 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:46:04,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:46:04 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:46:04,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:46:04 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:46:14,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:46:14 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:46:14,234 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:46:14 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:46:24,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:46:24 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:46:24,234 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:46:24 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:46:34,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:46:34 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:46:34,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:46:34 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:46:44,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:46:44 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:46:44,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:46:44 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:46:54,231 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:46:54 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:46:54,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:46:54 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:47:04,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:47:04 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:47:04,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:47:04 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:47:14,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:47:14 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:47:14,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:47:14 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:47:24,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:47:24 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:47:24,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:47:24 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:47:34,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:47:34 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:47:34,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:47:34 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:47:44,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:47:44 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:47:44,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:47:44 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:47:54,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:47:54 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:47:54,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:47:54 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:48:04,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:48:04 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:48:04,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:48:04 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:48:14,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:48:14 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:48:14,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:48:14 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:48:24,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:48:24 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:48:24,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:48:24 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:48:34,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:48:34 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:48:34,234 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:48:34 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:48:44,232 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:48:44 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+2026-11-28 10:48:44,233 I [60] gunicorn.access - 127.0.0.1 - - [28/Nov/2026:10:48:44 +0000] "GET / HTTP/1.0" 200 7 "-" "kube-probe/1.29"
+
